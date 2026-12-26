@@ -27,6 +27,7 @@ def test_install_replaces_old_hook_and_is_idempotent(tmp_path, monkeypatch, shel
         "old hook\n# <<< declutter shell hook <<<\n# after\n"
     )
     monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setenv("USERPROFILE", str(tmp_path))
     installed = []
     for _ in range(2):
         assert env_cli_main(["shell-hook", shell, "--install"]) == 0

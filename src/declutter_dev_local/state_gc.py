@@ -125,8 +125,13 @@ def _candidate_matches_slug(raw_path: str, expected_slug: str) -> str | None:
         return None
     if cleaned.startswith("file://"):
         parsed = urlparse(cleaned)
-        cleaned = unquote(parsed.path)
-        cleaned = normalize_windows_path(cleaned)
+        if parsed.netloc and parsed.netloc.endswith(":"):
+            cleaned = unquote(f"{parsed.netloc}{parsed.path}")
+        else:
+            cleaned = unquote(parsed.path)
+            if len(cleaned) >= 3 and cleaned[0] == "/" and cleaned[2] == ":" and cleaned[1].isalpha():
+                cleaned = cleaned[1:]
+            cleaned = normalize_windows_path(cleaned)
 
     variants: list[Path] = []
     norm = os.path.normpath(cleaned)

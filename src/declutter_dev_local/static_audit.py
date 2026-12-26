@@ -55,7 +55,7 @@ def _iter_files(root: Path) -> list[tuple[str, int]]:
         dirnames[:] = [d for d in dirnames if d != ".git"]
         for name in filenames:
             full = Path(dirpath) / name
-            rel = str(full.relative_to(root))
+            rel = full.relative_to(root).as_posix()
             try:
                 rows.append((rel, full.stat().st_size))
             except OSError:

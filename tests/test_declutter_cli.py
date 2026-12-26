@@ -19,7 +19,7 @@ def test_declutter_cli_audit_json_schema(capsys) -> None:
     out = capsys.readouterr().out
     assert rc in (0, 1)
     payload = json.loads(out)
-    assert payload["project"].endswith("declutter-dev-local")
+    assert payload["project"] == str(Path.cwd().resolve())
     assert payload["status"] in {"clean", "residuals_found"}
     assert isinstance(payload["residuals"], list)
 
@@ -52,7 +52,7 @@ def test_declutter_cli_gc_dry_run_script_and_prune(tmp_path, capsys) -> None:
     )
     dist_info.mkdir(parents=True)
     (dist_info / "direct_url.json").write_text(
-        json.dumps({"url": f"file://{orphan_root}", "dir_info": {"editable": True}}),
+        json.dumps({"url": orphan_root.as_uri(), "dir_info": {"editable": True}}),
         encoding="utf-8",
     )
 

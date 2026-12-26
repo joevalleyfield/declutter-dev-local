@@ -140,10 +140,11 @@ def test_codex_merge_preserves_settings_and_is_idempotent(tmp_path, monkeypatch,
 def test_codex_paths_follow_changed_base(tmp_path, monkeypatch, variable) -> None:
     monkeypatch.delenv("DECLUTTER_BASE_OVERRIDE", raising=False)
     monkeypatch.delenv("DECLUTTER_BASE", raising=False)
-    for base in [tmp_path / "first", tmp_path / 'space ü "quote" \\backslash']:
+    special = "space ü 'quote'" if os.name == "nt" else 'space ü "quote" \\backslash'
+    for base in [tmp_path / "first", tmp_path / special]:
         monkeypatch.setenv(variable, str(base))
         result = render_workspace([str(tmp_path), "python"])
-        config = tomllib.loads((tmp_path / ".codex/config.toml").read_text())
+        config = tomllib.loads((tmp_path / ".codex/config.toml").read_text(encoding="utf-8"))
         environment = config["shell_environment_policy"]["set"]
         for key, suffix in {
             "UV_PROJECT_ENVIRONMENT": "uv-project-env", "UV_CACHE_DIR": "uv-cache",

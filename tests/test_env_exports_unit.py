@@ -45,6 +45,7 @@ def test_render_exports_respects_declutter_base_override(tmp_path) -> None:
     assert f'export UV_PROJECT_ENVIRONMENT="{override}/state/python/' in output
 
 
+@pytest.mark.skipif(__import__("os").name == "nt", reason="POSIX bash activate script test")
 def test_render_activate_writes_provenance_marker_resolved_by_gc(tmp_path) -> None:
     override = tmp_path / "devlocal-override"
     project = tmp_path / "my app"

@@ -20,7 +20,7 @@ def _write_direct_url(state_python_dir: Path, dist_name: str, target_path: Path)
     dist_info = state_python_dir / "uv-project-env" / "lib" / "python3.12" / "site-packages" / f"{dist_name}-0.1.0.dist-info"
     dist_info.mkdir(parents=True, exist_ok=True)
     (dist_info / "direct_url.json").write_text(
-        json.dumps({"url": f"file://{target_path}", "dir_info": {"editable": True}}),
+        json.dumps({"url": target_path.as_uri(), "dir_info": {"editable": True}}),
         encoding="utf-8",
     )
 
