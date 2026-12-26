@@ -41,6 +41,7 @@ def test_install_replaces_old_hook_and_is_idempotent(tmp_path, monkeypatch, shel
     assert str(ROOT) not in text
 
 
+@pytest.mark.skipif(os.name == "nt", reason="POSIX shell hook execution test uses #!/bin/sh stubs")
 @pytest.mark.parametrize("shell", ["bash", "zsh", "fish", "sh", "dash"])
 def test_hook_activation_preview_dispatch_and_failure(tmp_path, shell):
     executable = shutil.which(shell)
