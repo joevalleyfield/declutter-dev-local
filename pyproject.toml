@@ -1,0 +1,34 @@
+[project]
+name = "declutter-dev-local"
+version = "0.1.0"
+description = "Policy-first declutter tooling for local dev artifacts"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "tomlkit>=0.13,<1",
+]
+
+[project.optional-dependencies]
+dev = []
+
+[dependency-groups]
+dev = [
+  "pytest>=8.0.0",
+]
+
+[project.scripts]
+declutterctl = "declutter_dev_local.cli:main"
+declutter-env = "declutter_dev_local.env_cli:main"
+declutter = "declutter_dev_local.declutter_cli:main"
+
+[build-system]
+requires = ["hatchling>=1.24.0"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+default-groups = ["dev"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "rules": [
+    {"id": "python-pycache", "pattern": "**/__pycache__/**", "category": "ephemeral", "reason": "matches known pattern: __pycache__", "confidence": 0.95},
+    {"id": "python-pytest", "pattern": "**/.pytest_cache/**", "category": "ephemeral", "reason": "matches known pattern: .pytest_cache", "confidence": 0.95},
+    {"id": "python-mypy", "pattern": "**/.mypy_cache/**", "category": "ephemeral", "reason": "matches known pattern: .mypy_cache", "confidence": 0.95},
+    {"id": "python-ruff", "pattern": "**/.ruff_cache/**", "category": "ephemeral", "reason": "matches known pattern: .ruff_cache", "confidence": 0.95},
+    {"id": "node-modules", "pattern": "**/node_modules/**", "category": "ephemeral", "reason": "matches known pattern: node_modules", "confidence": 0.95},
+    {"id": "node-dist", "pattern": "**/dist/**", "category": "ephemeral", "reason": "matches known pattern: dist", "confidence": 0.9},
+    {"id": "node-build", "pattern": "**/build/**", "category": "ephemeral", "reason": "matches known pattern: build", "confidence": 0.9},
+    {"id": "rust-target", "pattern": "**/target/**", "category": "ephemeral", "reason": "matches known pattern: target", "confidence": 0.95},
+    {"id": "go-mod-cache", "pattern": "**/pkg/mod/**", "category": "global_cache", "reason": "matches known pattern: go module cache", "confidence": 0.9}
+  ]
+}
